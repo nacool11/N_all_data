@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Library</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <span class="brand">Booknest</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Your reading list, <span>organised.</span></h1>
+        <p>Add books, track what you've read, and find anything in seconds.</p>
+      </section>
+
+      <section class="card">
+        <h2>Add a book</h2>
+        <form id="book-form">
+          <div class="row">
+            <input type="text" id="title" placeholder="Title" required />
+            <input type="text" id="author" placeholder="Author" required />
+          </div>
+          <textarea
+            id="description"
+            placeholder="Description (optional)"
+            rows="2"
+          ></textarea>
+          <div class="row">
+            <select id="status">
+              <option value="unread">Unread</option>
+              <option value="read">Read</option>
+            </select>
+            <button type="submit" class="primary">Add book</button>
+          </div>
+        </form>
+        <p id="message" class="message"></p>
+      </section>
+
+      <section class="library">
+        <div class="toolbar">
+          <div class="filters">
+            <button class="filter active" data-status="">All</button>
+            <button class="filter" data-status="read">Read</button>
+            <button class="filter" data-status="unread">Unread</button>
+          </div>
+          <input
+            type="search"
+            id="search"
+            placeholder="Search by title or author"
+          />
+        </div>
+        <div id="book-list"></div>
+        <div id="pagination" class="pagination"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
